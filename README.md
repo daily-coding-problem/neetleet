@@ -1,14 +1,25 @@
-# NeetLeet 🚀
+<h1>
+  <img src="brand/logo.svg" width="44" height="44" align="absmiddle" alt=""> NeetLeet
+</h1>
 
-[![License: PolyForm Shield 1.0.0](https://img.shields.io/badge/License-PolyForm%20Shield%201.0.0-blue.svg)](https://polyformproject.org/licenses/shield/1.0.0/)
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="brand/banner.png">
+    <img src="brand/banner.gif" width="800" alt="NeetLeet, NeetCode’s solutions from LeetCode: the button it adds to a LeetCode problem, and the solution that button opens.">
+  </picture>
+</p>
 
-![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=Docker&logoColor=white)
-![Linux](https://img.shields.io/badge/-Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![pnpm](https://img.shields.io/badge/-pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white)
-![Puppeteer](https://img.shields.io/badge/-Puppeteer-40B5A4?style=flat-square&logo=puppeteer&logoColor=white)
-![Jest](https://img.shields.io/badge/-Jest-C21325?style=flat-square&logo=jest&logoColor=white)
-![LeetCode](https://img.shields.io/badge/-LeetCode-FF4B00?style=flat-square&logo=leetcode&logoColor=white)
+<p>
+  <a href="src"><img src="https://img.shields.io/badge/JavaScript-code-DDD7F4?style=flat-square&labelColor=211B42&logo=javascript&logoColor=DDD7F4" alt="Written in JavaScript"></a>
+  <a href="src/manifest.json"><img src="https://img.shields.io/badge/Chrome-extension-DDD7F4?style=flat-square&labelColor=211B42&logo=googlechrome&logoColor=DDD7F4" alt="A Chrome extension"></a>
+  <a href="src/content.js"><img src="https://img.shields.io/badge/LeetCode-problem%20pages-DDD7F4?style=flat-square&labelColor=211B42&logo=leetcode&logoColor=DDD7F4" alt="Runs on LeetCode problem pages"></a>
+  <a href="tests/unit"><img src="https://img.shields.io/badge/Jest-tests-DDD7F4?style=flat-square&labelColor=211B42&logo=jest&logoColor=DDD7F4" alt="Tested with Jest"></a>
+  <a href="tests/e2e"><img src="https://img.shields.io/badge/Puppeteer-browser%20test-DDD7F4?style=flat-square&labelColor=211B42&logo=puppeteer&logoColor=DDD7F4" alt="Browser test written with Puppeteer"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/pnpm-packages-DDD7F4?style=flat-square&labelColor=211B42&logo=pnpm&logoColor=DDD7F4" alt="Packages managed with pnpm"></a>
+  <a href="Dockerfile"><img src="https://img.shields.io/badge/Docker-browser%20test-DDD7F4?style=flat-square&labelColor=211B42&logo=docker&logoColor=DDD7F4" alt="Browser test image in Docker"></a>
+  <a href=".flox/env/manifest.toml"><img src="https://img.shields.io/badge/Flox-dev%20env-DDD7F4?style=flat-square&labelColor=211B42" alt="Developed and checked with Flox"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/PolyForm%20Shield%201.0.0-license-DDD7F4?style=flat-square&labelColor=211B42" alt="PolyForm Shield 1.0.0 license"></a>
+</p>
 
 NeetLeet is a Chrome extension that integrates [NeetCode](https://neetcode.io) solutions into [LeetCode](https://leetcode.com) problem pages. It enhances your coding interview preparation by providing quick access to high-quality solutions directly from the problem page.
 
