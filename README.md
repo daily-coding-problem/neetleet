@@ -59,9 +59,14 @@ bellows verify --repository daily-coding-problem/neetleet --base origin/main --p
 ```
 
 ### **Run E2E Tests**
-To run end-to-end tests using Puppeteer in a Dockerized environment:
+The end-to-end test builds the extension, loads it in Chrome with Puppeteer and opens the real LeetCode and NeetCode sites. It needs Node.js 22.12 or later, and its first run downloads the Chrome it uses. A Chrome window opens while it runs, because LeetCode shows headless browsers a bot check instead of the problem:
 ```bash
-docker-compose up
+pnpm run test:e2e
+```
+
+To run it in Docker instead, with no window:
+```bash
+docker-compose up --build
 ```
 
 ### **Run Linting**

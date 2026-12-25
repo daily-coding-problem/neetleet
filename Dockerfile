@@ -1,24 +1,28 @@
-# Use the Puppeteer base image
-FROM ghcr.io/puppeteer/puppeteer:20.8.1
+# The tag matches the Puppeteer version in pnpm-lock.yaml, so its Chrome is the one the test asks for
+FROM ghcr.io/puppeteer/puppeteer:26.3.0
+
+USER root
+
+# LeetCode answers a headless browser with a bot check, so Chrome needs a screen: Xvfb is a virtual one
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends xvfb xauth \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g pnpm@10
 
 # Set working directory
 WORKDIR /app
+RUN chown pptruser /app
+USER pptruser
 
 # Copy package.json and lock file
-COPY package.json pnpm-lock.yaml ./
+COPY --chown=pptruser package.json pnpm-lock.yaml ./
 
 # Install dependencies
-RUN npm install -g pnpm && pnpm install
+RUN pnpm install --frozen-lockfile
 
 # Copy the entire project into the container
-COPY . .
-
-# Expose necessary ports (if needed for testing)
-EXPOSE 3000
-
-# Set environment variables for Puppeteer
-ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
-    PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+COPY --chown=pptruser . .
 
 # Run tests as the default command
-CMD ["pnpm", "run", "test:e2e"]
+CMD ["xvfb-run", "--auto-servernum", "pnpm", "run", "test:e2e"]
