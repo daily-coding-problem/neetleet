@@ -1,5 +1,5 @@
-# Local checks run natively through this repository's Flox environment with Bellows
-# (https://github.com/cinderwood-labs/bellows). There are no hosted workflows.
+# Local checks run natively through this repository's Flox environment with Bellows, the local check runner
+# the maintainers use. There are no hosted workflows.
 # Before each push: bellows verify --repository daily-coding-problem/neetleet --base origin/main --profile local
 version: 1
 

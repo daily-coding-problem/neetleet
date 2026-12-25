@@ -53,7 +53,7 @@ pnpm run test:unit
 ```
 
 ### **Run the Merge Check**
-This repository has no hosted CI. The merge check runs locally with [Bellows](https://github.com/cinderwood-labs/bellows) inside the Flox environment (`flox activate`): a frozen install, the unit tests and the build.
+This repository has no hosted CI. The merge check runs on your own computer with Bellows, the local check runner the maintainers use: a frozen install, the unit tests and the build. It needs Bellows and [Flox](https://flox.dev) installed. Commit first, because it tests only committed files.
 ```bash
 bellows verify --repository daily-coding-problem/neetleet --base origin/main --profile local
 ```
