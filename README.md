@@ -14,10 +14,10 @@ NeetLeet is a Chrome extension that integrates [NeetCode](https://neetcode.io) s
 
 ## **Features**
 
-- **NeetCode Integration**: Adds a "🚀 View NeetCode Solution" button to LeetCode problem pages if a corresponding NeetCode solution exists.
+- **NeetCode Integration**: Adds a "🚀 View NeetCode Solution" button to LeetCode problem pages if NeetCode has a solution page for the problem.
 - **Automatic Slug Mapping**: Automatically maps the LeetCode problem slug to the NeetCode solution URL.
 - **Optimized for Chrome**: Seamless integration as a Chrome extension.
-- **Efficient Performance**: Ensures the button is injected only if a valid solution exists.
+- **Efficient Performance**: Injects the button only after reading that the solution page exists.
 
 ## **Installation**
 
@@ -98,10 +98,10 @@ neetleet/
    - Sends a message to the background script to verify if a NeetCode solution exists.
 
 2. **Background Script**:
-   - Validates the problem slug by sending a request to `https://neetcode.io/solutions/<slug>`.
+   - Reads `https://neetcode.io/solutions/<slug>` and checks that the page names that address as its own. NeetCode answers 200 for problems it does not have, so the status alone proves nothing.
 
 3. **Button Injection**:
-   - If a solution exists, a "🚀 View NeetCode Solution" button is injected into the DOM, linking to the NeetCode solution.
+   - If a solution exists, a "🚀 View NeetCode Solution" button is injected into the DOM, linking to the NeetCode solution. It follows along when LeetCode moves to another problem without reloading the page.
 
 ## **Contributing**
 

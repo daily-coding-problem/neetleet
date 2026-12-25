@@ -3,8 +3,8 @@
   "name": "NeetCode LeetCode Extension",
   "version": "1.0.0",
   "description": "Adds a button to LeetCode problems linking to NeetCode solutions.",
-  "permissions": ["scripting", "tabs"],
-  "host_permissions": ["https://leetcode.com/problems/*"],
+  "permissions": ["contextMenus", "scripting", "tabs"],
+  "host_permissions": ["https://leetcode.com/problems/*", "https://neetcode.io/*"],
   "background": {
     "service_worker": "background.js"
   },
@@ -15,7 +15,6 @@
     }
   ],
   "action": {
-    "default_title": "NeetCode Solutions",
-    "default_popup": "popup.html"
+    "default_title": "NeetCode Solutions"
   }
 }

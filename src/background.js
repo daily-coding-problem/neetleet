@@ -15,9 +15,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       const problemSlug = message.slug;
       const neetCodeUrl = `https://neetcode.io/solutions/${problemSlug}`;
   
-      fetch(neetCodeUrl, { method: "HEAD" })
-        .then((response) => {
-          sendResponse({ exists: response.ok });
+      // NeetCode answers 200 with its home page for a problem it has no solution for,
+      // so only the page naming this address as its own proves the solution is there.
+      fetch(neetCodeUrl)
+        .then((response) => (response.ok ? response.text() : ""))
+        .then((page) => {
+          sendResponse({ exists: page.includes(`<link rel="canonical" href="${neetCodeUrl}">`) });
         })
         .catch((error) => {
           sendResponse({ exists: false, error: error.message });
@@ -27,7 +30,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 /**
- * Listens for updates to browser tabs and checks for navigation to LeetCode problem pages.
+ * Listens for updates to browser tabs and reports each LeetCode address change to the page.
  *
  * @param {number} tabId - The ID of the updated tab.
  * @param {Object} changeInfo - Information about the changes to the tab.
@@ -35,9 +38,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
  * @param {Object} tab - The tab object containing details about the updated tab.
  */
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-    if (changeInfo.url && changeInfo.url.includes("https://leetcode.com/problems/")) {
-        // Send a message to the content script
-        chrome.tabs.sendMessage(tabId, { type: "URL_CHANGED", url: changeInfo.url });
+    // Every LeetCode address, not only problems: leaving a problem in place must remove its button.
+    if (changeInfo.url && changeInfo.url.startsWith("https://leetcode.com/")) {
+        // Rejects when the tab holds no content script, which then has no button to update.
+        chrome.tabs.sendMessage(tabId, { type: "URL_CHANGED", url: changeInfo.url }).catch(() => {});
     }
 });
 
@@ -50,6 +54,7 @@ chrome.runtime.onInstalled.addListener(() => {
         id: "neetcode-solution",
         title: "🚀 View NeetCode Solution",
         contexts: ["page"],
+        documentUrlPatterns: ["https://leetcode.com/problems/*"],
     });
 });
 
@@ -63,7 +68,8 @@ chrome.runtime.onInstalled.addListener(() => {
  */
 chrome.contextMenus.onClicked.addListener((info, tab) => {
     if (info.menuItemId === "neetcode-solution" && tab.url.includes("leetcode.com/problems/")) {
-        const problemSlug = tab.url.split("/").slice(-2, -1)[0];
+        // Problem addresses carry a tab name after the slug, such as /description/.
+        const problemSlug = new URL(tab.url).pathname.split("/")[2];
         const neetCodeUrl = `https://neetcode.io/solutions/${problemSlug}`;
         chrome.tabs.create({ url: neetCodeUrl });
     }

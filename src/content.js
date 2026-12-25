@@ -6,10 +6,11 @@
 function createButton(slug) {
   const button = document.createElement("button");
   button.id = "neetcode-button";
+  button.dataset.slug = slug;
   button.innerHTML = "🚀 View NeetCode Solution"; // Add the rocket emoji
   button.style.cssText = `
     position: fixed;
-    top: 10px;
+    bottom: 10px;
     right: 10px;
     z-index: 1000;
     padding: 10px 15px;
@@ -55,6 +56,8 @@ function createButton(slug) {
 function appendButtonIfSolutionExists(slug) {
   // Send a message to the background script to check if the solution exists
   chrome.runtime.sendMessage({ type: "CHECK_NEETCODE", slug }, (response) => {
+    // LeetCode changes problems without a page load, so this answer may be for one already left.
+    if (slug !== currentSlug() || document.querySelector("#neetcode-button")) return;
     if (response && response.exists) {
       // Create and append the button
       const button = createButton(slug);
@@ -66,23 +69,37 @@ function appendButtonIfSolutionExists(slug) {
 }
 
 /**
+ * @returns {string|undefined} - The slug of the problem in the address, if it shows one.
+ */
+function currentSlug() {
+  const [, section, slug] = window.location.pathname.split("/");
+  return section === "problems" ? slug : undefined;
+}
+
+/**
  * Initializes the content script.
- * Extracts the problem slug and appends the button if it doesn't exist.
+ * Keeps the button matching the problem in the address.
  */
 function init() {
-  if (!document.querySelector("#neetcode-button")) {
-    // Extract the problem slug from the LeetCode URL
-    const problemSlug = window.location.pathname.split("/")[2];
-    appendButtonIfSolutionExists(problemSlug);
-  }
+  const slug = currentSlug();
+  const button = document.querySelector("#neetcode-button");
+  if (button && button.dataset.slug === slug) return;
+  button?.remove();
+  if (slug) appendButtonIfSolutionExists(slug);
 }
+
+chrome.runtime.onMessage.addListener((message) => {
+  if (message.type === "URL_CHANGED") init();
+});
 
 // Run the content script
 init();
 
-// Export functions for testing
-module.exports = {
-  createButton,
-  appendButtonIfSolutionExists,
-  init,
-};
+// Chrome loads this file as a plain script, where `module` does not exist.
+if (typeof module !== "undefined") {
+  module.exports = {
+    createButton,
+    appendButtonIfSolutionExists,
+    init,
+  };
+}
