@@ -30,7 +30,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 /**
- * Listens for updates to browser tabs and checks for navigation to LeetCode problem pages.
+ * Listens for updates to browser tabs and reports each LeetCode address change to the page.
  *
  * @param {number} tabId - The ID of the updated tab.
  * @param {Object} changeInfo - Information about the changes to the tab.
@@ -54,6 +54,7 @@ chrome.runtime.onInstalled.addListener(() => {
         id: "neetcode-solution",
         title: "🚀 View NeetCode Solution",
         contexts: ["page"],
+        documentUrlPatterns: ["https://leetcode.com/problems/*"],
     });
 });
 

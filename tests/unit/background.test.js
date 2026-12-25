@@ -24,6 +24,16 @@ describe("Background - solution check", () => {
 });
 
 describe("Background - context menu", () => {
+  test("Offers the menu item only on problem pages, where it does something", () => {
+    const { chrome, listeners } = loadWorker();
+
+    listeners.installed();
+
+    expect(chrome.contextMenus.create).toHaveBeenCalledWith(
+      expect.objectContaining({ documentUrlPatterns: ["https://leetcode.com/problems/*"] })
+    );
+  });
+
   test("Opens the problem's solution from its description address", () => {
     const { chrome, listeners } = loadWorker();
 
