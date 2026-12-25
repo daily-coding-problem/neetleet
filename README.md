@@ -52,6 +52,12 @@ To execute the unit tests:
 pnpm run test:unit
 ```
 
+### **Run the Merge Check**
+This repository has no hosted CI. The merge check runs locally with [Bellows](https://github.com/cinderwood-labs/bellows) inside the Flox environment (`flox activate`): a frozen install, the unit tests and the build.
+```bash
+bellows verify --repository daily-coding-problem/neetleet --base origin/main --profile local
+```
+
 ### **Run E2E Tests**
 To run end-to-end tests using Puppeteer in a Dockerized environment:
 ```bash
