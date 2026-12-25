@@ -3,6 +3,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
+const { pathToFileURL } = require("url");
 const puppeteer = require("puppeteer");
 
 const ROOT = path.resolve(__dirname, "../..");
@@ -137,7 +138,7 @@ async function draw(menu) {
     await tab.setViewport({ width: 1600, height: 800 });
     for (let on = 0; on < menu.length; on++) {
       fs.writeFileSync(file, html(menu, on));
-      await tab.goto(`file://${encodeURI(file)}`, { waitUntil: "load" });
+      await tab.goto(pathToFileURL(file).href, { waitUntil: "load" });
       const problems = await tab.evaluate(async () => {
         await document.fonts.ready;
         const found = [];
@@ -153,13 +154,15 @@ async function draw(menu) {
       const name = `${String(on).padStart(3, "0")}.png`;
       await tab.screenshot({ path: path.join(scratch, name) });
     }
-    fs.copyFileSync(path.join(scratch, "000.png"), path.join(BRAND, "banner.png"));
     // Each state stays for 2.6 seconds.
     execFileSync("ffmpeg", [
       "-y", "-v", "error", "-framerate", "1/2.6", "-i", path.join(scratch, "%03d.png"), "-vf",
       "fps=10,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle",
-      "-loop", "0", path.join(BRAND, "banner.gif"),
+      "-loop", "0", path.join(scratch, "banner.gif"),
     ]);
+    // Copied only once both exist, so a failed build never leaves the pair from different runs.
+    fs.copyFileSync(path.join(scratch, "000.png"), path.join(BRAND, "banner.png"));
+    fs.copyFileSync(path.join(scratch, "banner.gif"), path.join(BRAND, "banner.gif"));
   } finally {
     fs.rmSync(file, { force: true });
     await browser.close();
