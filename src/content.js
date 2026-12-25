@@ -10,7 +10,7 @@ function createButton(slug) {
   button.innerHTML = "🚀 View NeetCode Solution"; // Add the rocket emoji
   button.style.cssText = `
     position: fixed;
-    top: 10px;
+    bottom: 10px;
     right: 10px;
     z-index: 1000;
     padding: 10px 15px;
