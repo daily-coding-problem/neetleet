@@ -105,7 +105,7 @@ body{width:1600px;height:800px;background:#F7F5FF;color:#211B42;font-family:'Gei
 .name{font-weight:600;font-size:60px;letter-spacing:-.02em;line-height:1.08;margin-top:22px}
 .sub{font-size:26px;line-height:1.25;color:#615A7E;margin-top:12px;text-wrap:balance}
 .rule{height:2px;background:#DDD7F4;margin:22px 0 18px}
-.item{height:62px;display:flex;align-items:center;font-size:29px;font-weight:500;color:#615A7E;padding-left:20px;border-radius:12px;margin-left:-4px;white-space:nowrap}
+.item{height:62px;display:flex;align-items:center;font-size:31px;font-weight:500;color:#615A7E;padding-left:20px;border-radius:12px;margin-left:-4px;white-space:nowrap}
 .item.on{background:#5145DD;color:#fff;font-weight:600}
 .win{position:absolute;left:484px;top:40px;width:1076px;height:644px;border-radius:16px;overflow:hidden;border:2px solid #DDD7F4;background:#fff}
 .bar{height:60px;display:flex;align-items:center;padding:0 24px;font:500 22px 'Geist Mono Variable',monospace;border-bottom:2px solid #DDD7F4;white-space:pre}
