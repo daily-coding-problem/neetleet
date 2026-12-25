@@ -1,5 +1,6 @@
 const chrome = {
   runtime: {
+    onMessage: { addListener: jest.fn() },
     sendMessage: jest.fn((message, callback) => {
       if (message.type === "CHECK_NEETCODE" && message.slug === "two-sum") {
         callback({ exists: true });
