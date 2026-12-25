@@ -1,0 +1,4 @@
+# Puppeteer's Chrome is installed by test:e2e (`puppeteer browsers install chrome`), so its install script is denied here.
+# Without this, pnpm 12 exits 1 with ERR_PNPM_IGNORED_BUILDS after installing the packages; pnpm 10 only warns.
+allowBuilds:
+  puppeteer: false
