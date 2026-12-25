@@ -1,0 +1,11 @@
+schema-version = "1.12.0"
+
+[install]
+git.pkg-path = "git"
+nodejs.pkg-path = "nodejs_24"
+nodejs.pkg-group = "node"
+pnpm.pkg-path = "pnpm_10"
+pnpm.pkg-group = "pnpm"
+
+[options]
+systems = ["aarch64-darwin", "aarch64-linux", "x86_64-linux"]

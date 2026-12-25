@@ -1,0 +1,309 @@
+{
+  "lockfile-version": 1,
+  "manifest": {
+    "schema-version": "1.12.0",
+    "install": {
+      "git": {
+        "pkg-path": "git"
+      },
+      "nodejs": {
+        "pkg-path": "nodejs_24",
+        "pkg-group": "node"
+      },
+      "pnpm": {
+        "pkg-path": "pnpm_10",
+        "pkg-group": "pnpm"
+      }
+    },
+    "options": {
+      "systems": [
+        "aarch64-darwin",
+        "aarch64-linux",
+        "x86_64-linux"
+      ]
+    }
+  },
+  "packages": [
+    {
+      "attr_path": "git",
+      "broken": false,
+      "derivation": "/nix/store/5pv23n7mhi0cc5h0wwmmjkk98db61178-git-2.56.1.drv",
+      "description": "Distributed version control system",
+      "install_id": "git",
+      "license": "GPL-2.0-only",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "name": "git-2.56.1",
+      "pname": "git",
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "rev_count": 1143916,
+      "rev_date": "2026-12-16T22:32:21Z",
+      "scrape_date": "2026-12-18T05:53:25.647808Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "2.56.1",
+      "outputs_to_install": [
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "doc": "/nix/store/l5xdxldsf2rw669b7armf6klfi66gvpw-git-2.56.1-doc",
+        "out": "/nix/store/348mivsp9dx5q2mxc1244ah7gqzd3mkk-git-2.56.1"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "git",
+      "broken": false,
+      "derivation": "/nix/store/n5rf3ihqxhy7by3lfvqk71b2bkb8if16-git-2.56.1.drv",
+      "description": "Distributed version control system",
+      "install_id": "git",
+      "license": "GPL-2.0-only",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "name": "git-2.56.1",
+      "pname": "git",
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "rev_count": 1143916,
+      "rev_date": "2026-12-16T22:32:21Z",
+      "scrape_date": "2026-12-18T06:23:53.826693Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "2.56.1",
+      "outputs_to_install": [
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "debug": "/nix/store/8l6ax9a786nc3kyvjym0vv6wbpkkr2nq-git-2.56.1-debug",
+        "doc": "/nix/store/wwbx1925f6c5m64s374gms3mj2ivvw52-git-2.56.1-doc",
+        "out": "/nix/store/a19nll1xma72xfjjpnkn6637hykl7w55-git-2.56.1"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "git",
+      "broken": false,
+      "derivation": "/nix/store/2mk8s494rb8sl6nsvc63m35m6qz9ybqz-git-2.56.1.drv",
+      "description": "Distributed version control system",
+      "install_id": "git",
+      "license": "GPL-2.0-only",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "name": "git-2.56.1",
+      "pname": "git",
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "rev_count": 1143916,
+      "rev_date": "2026-12-16T22:32:21Z",
+      "scrape_date": "2026-12-18T06:57:00.586454Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "2.56.1",
+      "outputs_to_install": [
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "debug": "/nix/store/iwn9hbvhlchfm8v980jsq0jk3rmv62rm-git-2.56.1-debug",
+        "doc": "/nix/store/z86w3jlr0l41gg6ssnpdqaxj8mbxg6ss-git-2.56.1-doc",
+        "out": "/nix/store/b532kbnryf5cnyzrvbwvrzw0qp14vq5y-git-2.56.1"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "nodejs_24",
+      "broken": false,
+      "derivation": "/nix/store/jzn1a3bxwzmlr97zlgx7xkivzm43kfg3-nodejs-24.22.3.drv",
+      "description": "Event-driven I/O framework for the V8 JavaScript engine",
+      "install_id": "nodejs",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "name": "nodejs-24.22.3",
+      "pname": "nodejs_24",
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "rev_count": 1143916,
+      "rev_date": "2026-12-16T22:32:21Z",
+      "scrape_date": "2026-12-18T05:53:25.789449Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "24.22.3",
+      "outputs_to_install": [
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/4wnx1hyjiwqi2q6sj2n60qx61g349i33-nodejs-24.22.3"
+      },
+      "system": "aarch64-darwin",
+      "group": "node",
+      "priority": 5
+    },
+    {
+      "attr_path": "nodejs_24",
+      "broken": false,
+      "derivation": "/nix/store/ka9cbsvxpwhmbyb02ks85a9vbdckb4qz-nodejs-24.22.3.drv",
+      "description": "Event-driven I/O framework for the V8 JavaScript engine",
+      "install_id": "nodejs",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "name": "nodejs-24.22.3",
+      "pname": "nodejs_24",
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "rev_count": 1143916,
+      "rev_date": "2026-12-16T22:32:21Z",
+      "scrape_date": "2026-12-18T06:23:53.953196Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "24.22.3",
+      "outputs_to_install": [
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/qfd3m29nagvzsb3jsix49g0ryhblhxcc-nodejs-24.22.3"
+      },
+      "system": "aarch64-linux",
+      "group": "node",
+      "priority": 5
+    },
+    {
+      "attr_path": "nodejs_24",
+      "broken": false,
+      "derivation": "/nix/store/y7cni2663607w5nniszrwm85xac6lkxk-nodejs-24.22.3.drv",
+      "description": "Event-driven I/O framework for the V8 JavaScript engine",
+      "install_id": "nodejs",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "name": "nodejs-24.22.3",
+      "pname": "nodejs_24",
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "rev_count": 1143916,
+      "rev_date": "2026-12-16T22:32:21Z",
+      "scrape_date": "2026-12-18T06:57:00.719047Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "24.22.3",
+      "outputs_to_install": [
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/bf8l35gnhcq5qxn5yfi9y8fdy72j8m8h-nodejs-24.22.3"
+      },
+      "system": "x86_64-linux",
+      "group": "node",
+      "priority": 5
+    },
+    {
+      "attr_path": "pnpm_10",
+      "broken": false,
+      "derivation": "/nix/store/bx8n95pz7ppj9jbhxl3xrbghwgnhjx87-pnpm-10.34.7.drv",
+      "description": "Fast, disk space efficient package manager for JavaScript",
+      "install_id": "pnpm",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "name": "pnpm-10.34.7",
+      "pname": "pnpm_10",
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "rev_count": 1143916,
+      "rev_date": "2026-12-16T22:32:21Z",
+      "scrape_date": "2026-12-18T05:53:25.827788Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "10.34.7",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/bd2yhmvm5fmrvwvn3khk3ad5dmnpydgz-pnpm-10.34.7"
+      },
+      "system": "aarch64-darwin",
+      "group": "pnpm",
+      "priority": 5
+    },
+    {
+      "attr_path": "pnpm_10",
+      "broken": false,
+      "derivation": "/nix/store/px3b7c1y96s0p56ffplgzp7zir5kxy1q-pnpm-10.34.7.drv",
+      "description": "Fast, disk space efficient package manager for JavaScript",
+      "install_id": "pnpm",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "name": "pnpm-10.34.7",
+      "pname": "pnpm_10",
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "rev_count": 1143916,
+      "rev_date": "2026-12-16T22:32:21Z",
+      "scrape_date": "2026-12-18T06:23:53.987984Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "10.34.7",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/j3ccbzrdf4gn42cc41nv16yxsgvdf1pm-pnpm-10.34.7"
+      },
+      "system": "aarch64-linux",
+      "group": "pnpm",
+      "priority": 5
+    },
+    {
+      "attr_path": "pnpm_10",
+      "broken": false,
+      "derivation": "/nix/store/7clsgjql5jm8j7n67zac1i2f1q60bsbf-pnpm-10.34.7.drv",
+      "description": "Fast, disk space efficient package manager for JavaScript",
+      "install_id": "pnpm",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "name": "pnpm-10.34.7",
+      "pname": "pnpm_10",
+      "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+      "rev_count": 1143916,
+      "rev_date": "2026-12-16T22:32:21Z",
+      "scrape_date": "2026-12-18T06:57:00.755332Z",
+      "stabilities": [
+        "unstable",
+        "staging"
+      ],
+      "unfree": false,
+      "version": "10.34.7",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/yqi6zfnx6iwvbn9vck9gwnk02cq4hdmx-pnpm-10.34.7"
+      },
+      "system": "x86_64-linux",
+      "group": "pnpm",
+      "priority": 5
+    }
+  ]
+}

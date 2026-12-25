@@ -52,6 +52,12 @@ To execute the unit tests:
 pnpm run test:unit
 ```
 
+### **Run the Merge Check**
+This repository has no hosted CI. The merge check runs on your own computer with Bellows, the local check runner the maintainers use: a frozen install, the unit tests and the build. It needs Bellows and [Flox](https://flox.dev) installed. Commit first, because it tests only committed files.
+```bash
+bellows verify --repository daily-coding-problem/neetleet --base origin/main --profile local
+```
+
 ### **Run E2E Tests**
 To run end-to-end tests using Puppeteer in a Dockerized environment:
 ```bash
