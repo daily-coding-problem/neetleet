@@ -94,35 +94,36 @@ function items({ problem, solution }) {
   ];
 }
 
-// paper F7F5FF, ink 211B42, muted 615A7E, rule DDD7F4, violet 5145DD.
+// paper FFCDB8, ink 17121F, violet 5145DD.
 const css = `
+@font-face{font-family:LibreFranklin;src:url(LibreFranklin.ttf);font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1600px;height:800px;background:#F7F5FF;color:#211B42;font-family:'Geist Variable';overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
-.edge{position:absolute;left:0;top:0;bottom:0;width:16px;background:#5145DD}
-.box{position:absolute;inset:0;border:2px solid #DDD7F4;border-left:0}
-.left{position:absolute;left:56px;top:48px;width:392px;bottom:48px}
-.org{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:500;color:#615A7E}
-.org img{width:44px;height:44px;display:block}
-.name{font-weight:600;font-size:60px;letter-spacing:-.02em;line-height:1.08;margin-top:22px}
-.sub{font-size:26px;line-height:1.25;color:#615A7E;margin-top:12px;text-wrap:balance}
-.rule{height:2px;background:#DDD7F4;margin:22px 0 18px}
-.item{height:62px;display:flex;align-items:center;font-size:31px;font-weight:500;color:#615A7E;padding-left:20px;border-radius:12px;margin-left:-4px;white-space:nowrap}
-.item.on{background:#5145DD;color:#fff;font-weight:600}
-.win{position:absolute;left:484px;top:40px;width:1076px;height:644px;border-radius:16px;overflow:hidden;border:2px solid #DDD7F4;background:#fff}
-.bar{height:60px;display:flex;align-items:center;padding:0 24px;font:500 22px 'Geist Mono Variable',monospace;border-bottom:2px solid #DDD7F4;white-space:pre}
+body{width:1600px;height:800px;background:#FFCDB8;color:#17121F;font-family:LibreFranklin;overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
+.box{position:absolute;inset:0;border:4px solid #17121F}
+.left{position:absolute;left:56px;top:48px;width:392px;bottom:108px}
+.org{display:flex;align-items:center;gap:20px;font-size:22px;font-weight:500}
+.org img{width:58px;height:58px;display:block;margin:-7px}
+.name{font-weight:800;font-size:60px;letter-spacing:-.035em;line-height:1.08;margin-top:22px}
+.sub{font-size:26px;line-height:1.25;color:#17121F;margin-top:12px;text-wrap:balance}
+.rule{height:4px;background:#17121F;margin:22px 0 18px}
+.item{height:62px;display:flex;align-items:center;font-size:31px;font-weight:500;color:#17121F;padding-left:20px;margin-left:-4px;white-space:nowrap}
+.item.on{background:#5145DD;color:#fff;font-weight:700;box-shadow:inset 0 0 0 4px #17121F}
+.win{position:absolute;left:484px;top:40px;width:1076px;height:644px;box-shadow:0 0 0 2px #17121F;overflow:hidden;border:2px solid #17121F;background:#fff}
+.bar{height:60px;display:flex;align-items:center;padding:0 24px;font:500 22px 'Geist Mono Variable',monospace;border-bottom:2px solid #17121F;white-space:pre}
 .page{display:block;width:1072px}
+.entry{position:absolute;left:56px;bottom:48px;display:flex}
+.entry i{width:46px;height:46px;margin:0 -4px 0 0;border:4px solid #17121F;background:#fff;font:800 29px/38px LibreFranklin;text-align:center}
+.entry i:last-child{background:linear-gradient(#fff,#fff) 50% 78%/52% 4px no-repeat #5145DD}
 .cap{position:absolute;left:484px;width:1076px;top:706px;text-align:center;font-size:31px;font-weight:500;letter-spacing:-.005em}
 `;
 
 function html(menu, on) {
   const item = menu[on];
-  const fonts = ["geist", "geist-mono"]
-    .map((name) => `<link rel="stylesheet" href="node_modules/@fontsource-variable/${name}/index.css">`)
-    .join("");
-  return `<!doctype html><meta charset=utf8>${fonts}<style>${css}</style><div class="box"></div><div class="edge"></div>
+  const fonts = `<link rel="stylesheet" href="node_modules/@fontsource-variable/geist-mono/index.css">`;
+  return `<!doctype html><meta charset=utf8>${fonts}<style>${css}</style><div class="box"></div>
 <div class="left"><div class="org"><img src="avatar.png">Daily Coding Problem</div><div class="name">NeetLeet</div><div class="sub">NeetCode’s solutions, from LeetCode</div><div class="rule"></div>${menu
     .map((entry, i) => `<div class="item${i === on ? " on" : ""}">${entry.label}</div>`)
-    .join("")}</div>
+    .join("")}</div><div class="entry"><i>N</i><i>E</i><i>E</i><i>T</i><i>L</i><i>E</i><i>E</i><i></i></div>
 <div class="win"><div class="bar">${shown(item.page.url)}</div><img class="page" src="${item.page.image}"></div>
 <div class="cap">${item.caption}</div>`;
 }
