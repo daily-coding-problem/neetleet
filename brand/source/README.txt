@@ -11,3 +11,4 @@ Needs network access, ffmpeg and a display: a Chrome window opens for a few seco
 LeetCode's bot check stops headless Chrome. The first build downloads Chrome for Testing.
 
 avatar.png is the organization's avatar. brand/logo.svg is drawn by hand and is not built.
+The Libre Franklin font is under the SIL Open Font License, in LibreFranklin-OFL.txt.

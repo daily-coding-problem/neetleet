@@ -10,15 +10,15 @@
 </p>
 
 <p>
-  <a href="src"><img src="https://img.shields.io/badge/JavaScript-code-DDD7F4?style=flat-square&labelColor=211B42&logo=javascript&logoColor=DDD7F4" alt="Written in JavaScript"></a>
-  <a href="src/manifest.json"><img src="https://img.shields.io/badge/Chrome-extension-DDD7F4?style=flat-square&labelColor=211B42&logo=googlechrome&logoColor=DDD7F4" alt="A Chrome extension"></a>
-  <a href="src/content.js"><img src="https://img.shields.io/badge/LeetCode-problem%20pages-DDD7F4?style=flat-square&labelColor=211B42&logo=leetcode&logoColor=DDD7F4" alt="Runs on LeetCode problem pages"></a>
-  <a href="tests/unit"><img src="https://img.shields.io/badge/Jest-tests-DDD7F4?style=flat-square&labelColor=211B42&logo=jest&logoColor=DDD7F4" alt="Tested with Jest"></a>
-  <a href="tests/e2e"><img src="https://img.shields.io/badge/Puppeteer-browser%20test-DDD7F4?style=flat-square&labelColor=211B42&logo=puppeteer&logoColor=DDD7F4" alt="Browser test written with Puppeteer"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/pnpm-packages-DDD7F4?style=flat-square&labelColor=211B42&logo=pnpm&logoColor=DDD7F4" alt="Packages managed with pnpm"></a>
-  <a href="Dockerfile"><img src="https://img.shields.io/badge/Docker-browser%20test-DDD7F4?style=flat-square&labelColor=211B42&logo=docker&logoColor=DDD7F4" alt="Browser test image in Docker"></a>
-  <a href=".flox/env/manifest.toml"><img src="https://img.shields.io/badge/Flox-dev%20env-DDD7F4?style=flat-square&labelColor=211B42" alt="Developed and checked with Flox"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/PolyForm%20Shield%201.0.0-license-DDD7F4?style=flat-square&labelColor=211B42" alt="PolyForm Shield 1.0.0 license"></a>
+  <a href="src"><img src="https://img.shields.io/badge/JavaScript-code-FFCDB8?style=flat-square&labelColor=17121F&logo=javascript&logoColor=FFCDB8" alt="Written in JavaScript"></a>
+  <a href="src/manifest.json"><img src="https://img.shields.io/badge/Chrome-extension-FFCDB8?style=flat-square&labelColor=17121F&logo=googlechrome&logoColor=FFCDB8" alt="A Chrome extension"></a>
+  <a href="src/content.js"><img src="https://img.shields.io/badge/LeetCode-problem%20pages-FFCDB8?style=flat-square&labelColor=17121F&logo=leetcode&logoColor=FFCDB8" alt="Runs on LeetCode problem pages"></a>
+  <a href="tests/unit"><img src="https://img.shields.io/badge/Jest-tests-FFCDB8?style=flat-square&labelColor=17121F&logo=jest&logoColor=FFCDB8" alt="Tested with Jest"></a>
+  <a href="tests/e2e"><img src="https://img.shields.io/badge/Puppeteer-browser%20test-FFCDB8?style=flat-square&labelColor=17121F&logo=puppeteer&logoColor=FFCDB8" alt="Browser test written with Puppeteer"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/pnpm-packages-FFCDB8?style=flat-square&labelColor=17121F&logo=pnpm&logoColor=FFCDB8" alt="Packages managed with pnpm"></a>
+  <a href="Dockerfile"><img src="https://img.shields.io/badge/Docker-browser%20test-FFCDB8?style=flat-square&labelColor=17121F&logo=docker&logoColor=FFCDB8" alt="Browser test image in Docker"></a>
+  <a href=".flox/env/manifest.toml"><img src="https://img.shields.io/badge/Flox-dev%20env-FFCDB8?style=flat-square&labelColor=17121F" alt="Developed and checked with Flox"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/PolyForm%20Shield%201.0.0-license-FFCDB8?style=flat-square&labelColor=17121F" alt="PolyForm Shield 1.0.0 license"></a>
 </p>
 
 NeetLeet is a Chrome extension that integrates [NeetCode](https://neetcode.io) solutions into [LeetCode](https://leetcode.com) problem pages. It enhances your coding interview preparation by providing quick access to high-quality solutions directly from the problem page.
